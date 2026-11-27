@@ -166,7 +166,7 @@ button.social { background: none; border: 0; padding: 0; font: inherit; font-siz
   100% { box-shadow: 0 18px 50px -12px rgba(37, 211, 102, .45), 0 0 0 0 rgba(37, 211, 102, 0); }
 }
 /* mientras está el aviso de cookies, el botón se aparta para no taparlo */
-body:has(#ck:not([hidden])) .wa-fab { opacity: 0; pointer-events: none; }
+body:has(#ck:not([hidden])) .wa-fab, .wa-fab.is-away { opacity: 0; transform: translateY(24px) scale(.9); pointer-events: none; }
 @media (max-width: 640px) {
   .wa-fab { padding: 6px 16px 6px 6px; min-height: 56px; gap: 10px; }
   .wa-fab__icon { width: 44px; height: 44px; }
