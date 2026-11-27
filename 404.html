@@ -42,7 +42,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
@@ -137,6 +137,41 @@ p { margin: 0; }
 .social:hover { transform: translateX(3px); }
 .social:hover img { transform: scale(1.15) rotate(-6deg); }
 .social:hover span { background-size: 0 1px; background-position: 100% 100%; }
+button.social { background: none; border: 0; padding: 0; font: inherit; font-size: 17px; cursor: pointer; }
+
+/* ---------- botón flotante de WhatsApp ---------- */
+.wa-fab {
+  position: fixed; right: clamp(16px, 2.5vw, 32px); bottom: clamp(16px, 2.5vw, 32px); z-index: 70;
+  display: flex; align-items: center; gap: 12px; padding: 8px 22px 8px 8px; min-height: 62px;
+  border: 1px solid rgba(37, 211, 102, .55); border-radius: 999px; cursor: pointer; color: #fff; text-align: left;
+  background: rgba(10, 12, 11, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 50px -12px rgba(37, 211, 102, .45), 0 0 0 0 rgba(37, 211, 102, .5);
+  opacity: 0; transform: translateY(24px) scale(.9); pointer-events: none;
+  transition: opacity .6s var(--ease-out), transform .6s var(--ease-out), border-color .3s, background .3s;
+}
+.wa-fab.is-in { opacity: 1; transform: none; pointer-events: auto; animation: waPulse 2.6s ease-out 1s infinite; }
+.wa-fab:hover { background: #25D366; border-color: #25D366; transform: translateY(-3px); animation-play-state: paused; }
+.wa-fab:active { transform: translateY(0) scale(.97); }
+.wa-fab__icon { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; transition: transform .4s var(--ease-out); }
+.wa-fab__icon img { width: 30px; height: 30px; }
+.wa-fab:hover .wa-fab__icon { transform: rotate(-12deg) scale(1.06); }
+.wa-fab__text { display: grid; gap: 2px; line-height: 1.1; }
+.wa-fab__text b { font: 700 19px/1 var(--display); text-transform: uppercase; letter-spacing: .04em; }
+.wa-fab__text small { font-size: 12.5px; color: rgba(255, 255, 255, .75); transition: color .3s; }
+.wa-fab:hover .wa-fab__text small { color: #fff; }
+@keyframes waPulse {
+  0% { box-shadow: 0 18px 50px -12px rgba(37, 211, 102, .45), 0 0 0 0 rgba(37, 211, 102, .55); }
+  70% { box-shadow: 0 18px 50px -12px rgba(37, 211, 102, .45), 0 0 0 16px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 18px 50px -12px rgba(37, 211, 102, .45), 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+/* mientras está el aviso de cookies, el botón se aparta para no taparlo */
+body:has(#ck:not([hidden])) .wa-fab { opacity: 0; pointer-events: none; }
+@media (max-width: 640px) {
+  .wa-fab { padding: 6px 16px 6px 6px; min-height: 56px; gap: 10px; }
+  .wa-fab__icon { width: 44px; height: 44px; }
+  .wa-fab__text b { font-size: 17px; }
+  .wa-fab__text small { font-size: 11.5px; }
+}
 .footer__social { display: grid; gap: 10px; justify-items: start; margin-top: 28px; font-size: 15px; color: #CFCFD4; }
 
 /* ---------- texto partido para animar ---------- */
@@ -337,7 +372,7 @@ p { margin: 0; }
 
 /* ---------- pie ---------- */
 .footer { padding: 120px 0 32px; border-top: 1px solid var(--line); background: linear-gradient(transparent, rgba(0, 0, 0, .85) 30%); }
-.footer__giant { font: 700 clamp(64px, 15vw, 260px)/.85 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin-bottom: 72px; white-space: nowrap; }
+.footer__giant { font: 700 clamp(48px, 15vw, 260px)/.85 var(--display); text-transform: uppercase; letter-spacing: -.01em; margin-bottom: 72px; white-space: nowrap; }
 .footer__giant em { font-style: normal; font-weight: 200; color: transparent; -webkit-text-stroke: 1.5px #fff; }
 .footer__in { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; }
 .footer__big { font: 600 clamp(28px, 3vw, 42px)/1.05 var(--display); text-transform: uppercase; margin-bottom: 24px; max-width: 460px; }
